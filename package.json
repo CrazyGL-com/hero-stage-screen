@@ -1,0 +1,68 @@
+{
+	"name": "@crazygl/hero-stage-screen",
+	"version": "0.1.1",
+	"description": "Stage Screen — A keynote-stage hero: your product screenshot lives on a massive floating screen, lit by sweeping volumetric spotlights through a low-lying carpet of theatre fog. A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
+	"type": "module",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./metadata.json": "./metadata.json",
+		"./style.css": "./style.css"
+	},
+	"files": [
+		"dist",
+		"metadata.json",
+		"style.css",
+		"LICENSE"
+	],
+	"dependencies": {
+		"@crazygl/core": "^0.1.1",
+		"three": "^0.160.0"
+	},
+	"peerDependencies": {
+		"react": ">=18",
+		"react-dom": ">=18"
+	},
+	"license": "Apache-2.0",
+	"author": "ybouane",
+	"homepage": "https://crazygl.com/hero/stage-screen",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/crazygl-com/hero-stage-screen.git"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"keywords": [
+		"stage",
+		"keynote",
+		"screen",
+		"screenshot",
+		"spotlight",
+		"fog",
+		"three",
+		"saas",
+		"product",
+		"stage-screen",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"webgl",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"interactive",
+		"frontend",
+		"component",
+		"canvas"
+	],
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-stage-screen/issues"
+	}
+}

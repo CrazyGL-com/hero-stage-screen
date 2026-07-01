@@ -1,0 +1,106 @@
+{
+	"name": "Stage Screen",
+	"slug": "stage-screen",
+	"version": 1,
+	"description": "A keynote-stage hero: your product screenshot lives on a massive floating screen, lit by sweeping volumetric spotlights through a low-lying carpet of theatre fog.",
+	"dependencies": ["three"],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": ["stage", "keynote", "screen", "screenshot", "spotlight", "fog", "three", "saas", "product"],
+	"category": "Product",
+	"featured": true,
+	"poster": "/images/heroes/stage-screen.png",
+	"install": { "package": "@crazygl/hero-stage-screen" },
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1100,
+		"managedHeight": true,
+		"defaultHeight": 760,
+		"styleInheritance": "none",
+		"usesCanvas": true,
+		"usesWebGL": true,
+		"usesThree": true,
+		"pointerTracking": true,
+		"resizeTracking": true,
+		"interactive": true,
+		"supportsImages": true,
+		"supportsFontCustomization": true,
+		"interactivityModes": ["pointer", "none"],
+		"interactivity": "pointer"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "contentType",
+						"label": "Content Type",
+						"type": "select",
+						"default": "heading",
+						"options": [
+							{ "label": "Heading", "value": "heading" },
+							{ "label": "Two Columns", "value": "two-columns" },
+							{ "label": "Custom", "value": "custom" }
+						]
+					},
+					{ "id": "heading", "label": "Heading", "type": "text", "default": "Take the stage.", "showWhen": { "contentType": "heading" } },
+					{ "id": "subheading", "label": "Subheading", "type": "textarea", "default": "Built for moments that matter.", "showWhen": { "contentType": "heading" } },
+					{ "id": "column1", "label": "Column 1", "type": "node", "default": "<h2>Spotlights up</h2><p>Two volumetric spots sweep slowly across the screen.</p>", "showWhen": { "contentType": "two-columns" } },
+					{ "id": "column2", "label": "Column 2", "type": "node", "default": "<h2>Theatre fog</h2><p>Beer-Lambert haze gives every cone of light real volume.</p>", "showWhen": { "contentType": "two-columns" } },
+					{ "id": "content", "label": "Content", "type": "node", "default": "<h1>Take the stage.</h1>", "showWhen": { "contentType": "custom" } }
+				]
+			},
+			{
+				"label": "Screenshot",
+				"fields": [
+					{ "id": "screenshot", "label": "Screenshot", "type": "media", "default": "https://crazygl.com/samples/screenshot-dashboard-dark-2.avif", "description": "Image displayed on the giant stage screen. Wide product screenshots read best." },
+					{ "id": "screenshotX", "label": "Screenshot X offset", "type": "slider", "default": 0, "min": -2, "max": 2, "step": 0.05, "unit": "world", "description": "Horizontal position of the screenshot." },
+					{ "id": "screenshotY", "label": "Screenshot Y offset", "type": "slider", "default": 0, "min": -2, "max": 2, "step": 0.05, "unit": "world", "description": "Vertical position of the screenshot." }
+				]
+			},
+			{
+				"label": "Stage",
+				"fields": [
+					{ "id": "screenScale", "label": "Screen size", "type": "slider", "default": 0.55, "min": 0.3, "max": 2.0, "step": 0.05, "description": "Scales the screen. 1.0 fills the frame at the default camera; 0.5-0.7 is the cinematic sweet spot." },
+					{ "id": "screenEmissive", "label": "Screen glow", "type": "slider", "default": 0.9, "min": 0, "max": 2, "step": 0.05, "description": "How brightly the screen itself emits. 0.5-1.0 reads as a real backlit display; above 1.4 starts to glow unrealistically." },
+					{ "id": "screenGlowColor", "label": "Screen glow tint", "type": "color", "default": "#ffffff", "description": "Tint of the screen's emissive light. White preserves the screenshot colours; cool blues sell a cinema look." },
+					{ "id": "bezelColor", "label": "Bezel colour", "type": "color", "default": "#FFFFFF", "description": "The thin frame around the screen." },
+					{ "id": "bezelWidth", "label": "Bezel width", "type": "slider", "default": 0.012, "min": 0, "max": 0.1, "step": 0.002, "unit": "rel", "description": "Thickness of the screen frame relative to the screen height." }
+				]
+			},
+			{
+				"label": "Lighting",
+				"fields": [
+					{ "id": "spotIntensity", "label": "Spotlight intensity", "type": "slider", "default": 2.1, "min": 0, "max": 5, "step": 0.1, "description": "Brightness of the volumetric spotlight cones." },
+					{ "id": "spotSweepSpeed", "label": "Spotlight sweep speed", "type": "slider", "default": 0.2, "min": 0, "max": 1, "step": 0.01, "unit": "Hz", "description": "Cycles per second of the slow left-to-right spotlight sweep." },
+					{ "id": "spotCount", "label": "Spotlight count", "type": "slider", "default": 1, "min": 1, "max": 4, "step": 1, "description": "Number of stage spotlights. 1 is the keynote default; 2-3 fill a wider stage." },
+					{ "id": "spotlightColor", "label": "Spotlight colour", "type": "color", "default": "#a5c4ff", "description": "Tint of the spotlight beams. Cool blues read as theatre, warm ambers read as concert." }
+				]
+			},
+			{
+				"label": "Atmosphere",
+				"fields": [
+					{ "id": "smokeParticles", "label": "Smoke particles", "type": "slider", "default": 70, "min": 0, "max": 300, "step": 5, "description": "Number of curl-noise advected smoke billboards. 0 = off, 70 = stage smoke, 300 = heavy fog." },
+					{ "id": "fogDensity", "label": "Floor haze density", "type": "slider", "default": 0.6, "min": 0, "max": 1.5, "step": 0.05, "description": "Density of the thin low-floor haze layer beneath the curl-noise smoke." },
+					{ "id": "fogColor", "label": "Smoke colour", "type": "color", "default": "#7a8290", "description": "Tint of the smoke particles and floor haze. Desaturated cool greys read as room haze; pure white reads as theatre-machine fog." },
+					{ "id": "floorColor", "label": "Floor colour", "type": "color", "default": "#06080f", "description": "Base colour of the stage floor." },
+					{ "id": "backgroundColor", "label": "Background colour", "type": "color", "default": "#02040a", "description": "Deepest background tint behind the stage." },
+					{ "id": "floorReflectivity", "label": "Floor reflectivity", "type": "slider", "default": 0.35, "min": 0, "max": 1, "step": 0.05, "description": "Strength of the screen's mirrored reflection on the stage floor." }
+				]
+			},
+			{
+				"label": "Interaction",
+				"fields": [
+					{ "id": "pointerRotation", "label": "Pointer reactivity", "type": "slider", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "description": "How much the camera/scene reacts to pointer movement. 0 = no reaction, 1 = strong follow." }
+				]
+			},
+			{
+				"label": "Typography",
+				"fields": [
+					{ "id": "headingFontFamily", "label": "Heading Font", "type": "font", "default": "Inherit", "showWhen": { "contentType": "heading" } }
+				]
+			}
+		]
+	}
+}

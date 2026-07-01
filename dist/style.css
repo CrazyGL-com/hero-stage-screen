@@ -1,0 +1,40 @@
+crazygl-hero[data-crazygl="stage-screen"] {
+	canvas.crazygl-stage-screen-canvas {
+		display: block;
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	crazygl-stage {
+		background: radial-gradient(
+				ellipse at 50% 35%,
+				#0a0d18 0%,
+				#05060a 55%,
+				#02030680 100%
+			),
+			#03050c;
+	}
+
+	.crazygl-stage-screen-content {
+		max-width: min(620px, 55vw);
+		color: #fff;
+		padding: 0 6vw;
+
+		crazygl-heading,
+		h1 {
+			color: #f6f7fb;
+			letter-spacing: -0.02em;
+			text-shadow:
+				0 2px 18px rgba(0, 0, 0, 0.75),
+				0 0 60px rgba(120, 160, 255, 0.10);
+		}
+
+		crazygl-subheading,
+		p {
+			color: rgba(229, 232, 245, 0.86);
+			text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+		}
+	}
+}
